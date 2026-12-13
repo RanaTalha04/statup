@@ -42,7 +42,7 @@ export function Hero() {
           >
             <a
               href={config.apkUrl}
-              download
+
               className="press inline-flex min-h-13 flex-1 items-center justify-center gap-2 bg-cyan px-6 font-display text-sm font-bold uppercase tracking-[0.15em] text-void"
             >
               <Download size={18} aria-hidden /> Download APK

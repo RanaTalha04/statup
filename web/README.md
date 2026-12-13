@@ -1,18 +1,20 @@
 # Statup — download page
 
-Vite + React + Tailwind v4 + Motion. Builds to a static `dist/` (relative base, host anywhere).
+Vite + React + Tailwind v4 + Motion. Builds to a static `dist/` and deploys to Netlify via [`../netlify.toml`](../netlify.toml).
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:5173
 npm run build        # → dist/
+npm run preview      # serve dist/ at http://localhost:4173
 ```
 
-## Publishing a release
+The APK is served from GitHub Releases, not from this folder. See the [release steps](../README.md#releasing--step-by-step) in the root README.
 
-1. Build the APK (`app/`: `npx eas-cli@latest build -p android --profile preview`).
-2. Either copy it to `public/downloads/statup.apk`, or host it on GitHub Releases and set `VITE_APK_URL`.
-3. `npm run checksum -- path/to/statup.apk 1.0.0 1` writes the SHA-256, size, version and build to `src/build-info.json`.
-4. `npm run build`.
+| Env var | Default | Purpose |
+| --- | --- | --- |
+| `VITE_APK_URL` | latest GitHub Release `statup.apk` | Download button target |
+| `VITE_EXPO_GO_URL` | placeholder | QR code target |
+| `VITE_TESTFLIGHT_URL` | empty (button hidden) | TestFlight link |
 
-Environment overrides (`.env`): `VITE_APK_URL`, `VITE_EXPO_GO_URL` (the QR target, e.g. from `eas update`), `VITE_TESTFLIGHT_URL`.
+`npm run checksum -- <apk> <version> <build>` updates `src/build-info.json`.

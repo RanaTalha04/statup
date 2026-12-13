@@ -1,0 +1,19 @@
+# Netlify builds the download page in web/ and publishes web/dist.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The APK lives on GitHub Releases; /download always points at the latest one.
+[[redirects]]
+  from = "/download"
+  to = "https://github.com/RanaTalha04/statup/releases/latest/download/statup.apk"
+  status = 302
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
