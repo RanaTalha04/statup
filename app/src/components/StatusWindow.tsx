@@ -69,7 +69,7 @@ export function StatusWindow() {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <View style={{ flexDirection: 'row', gap: 8, alignItems: 'baseline' }}>
-      <SysText variant="label" style={{ width: 40 }}>
+      <SysText variant="label" numberOfLines={1} style={{ width: 56 }}>
         {label}
       </SysText>
       <SysText numberOfLines={1} style={{ flex: 1, fontFamily: fonts.bodySemi }}>
