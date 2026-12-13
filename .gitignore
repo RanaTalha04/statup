@@ -9,3 +9,4 @@ web-build/
 .DS_Store
 .claude/settings.local.json
 .playwright-mcp/
+release/
