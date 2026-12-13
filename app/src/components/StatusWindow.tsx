@@ -42,7 +42,7 @@ export function StatusWindow() {
             marginBottom: 6,
           }}
         >
-          <SysText variant="display" color={RANK_COLORS[rank]} style={{ fontSize: 24 }}>
+          <SysText variant="num" color={RANK_COLORS[rank]} style={{ fontSize: 28 }}>
             {rank}
           </SysText>
           <SysText variant="label" style={{ fontSize: 7, letterSpacing: 1 }}>

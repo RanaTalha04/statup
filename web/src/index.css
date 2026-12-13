@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #050811;
+  --color-panel: rgba(10, 20, 40, 0.85);
+  --color-cyan: #00e5ff;
+  --color-azure: #2979ff;
+  --color-ink: #e6f7ff;
+  --color-muted: #7a8ba8;
+  --color-blood: #ff1744;
+  --color-gold: #ffd54f;
+  --font-display: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-void);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-void);
+  background-image:
+    linear-gradient(rgba(41, 121, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 121, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sys-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Holographic panel: translucent obsidian, cyan frame, corner brackets, bright top edge. */
+.panel {
+  --accent: var(--color-cyan);
+  position: relative;
+  background: var(--color-panel);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 0 32px color-mix(in srgb, var(--accent) 5%, transparent);
+  backdrop-filter: blur(12px);
+}
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 14px 2px,
+    linear-gradient(var(--accent), var(--accent)) top left / 2px 14px,
+    linear-gradient(var(--accent), var(--accent)) top right / 14px 2px,
+    linear-gradient(var(--accent), var(--accent)) top right / 2px 14px,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 14px 2px,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 2px 14px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 14px 2px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 2px 14px;
+  background-repeat: no-repeat;
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
+  pointer-events: none;
+}
+
+/* Press feedback: instant on pointer-down, no hover motion on touch. */
+.press {
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .press:hover {
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-cyan) 35%, transparent);
+  }
+}
+
+.bar-fill {
+  transition: transform 300ms var(--ease-out);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+  .bar-fill {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .panel {
+    background: #0a1428;
+    backdrop-filter: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}

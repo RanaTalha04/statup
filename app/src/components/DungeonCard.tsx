@@ -42,7 +42,7 @@ export function DungeonCard({
           justifyContent: 'center',
         }}
       >
-        <SysText variant="display" color={accent}>
+        <SysText variant="num" color={accent} style={{ fontSize: 26 }}>
           {dungeon.rank}
         </SysText>
       </View>
