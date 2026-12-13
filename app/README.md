@@ -23,4 +23,4 @@ npm run typecheck
 npx eas-cli@latest build -p android --profile preview
 ```
 
-Copy the resulting `.apk` to `../web/public/downloads/statup.apk` and run `npm run checksum` in `web/`.
+Rename it to `statup.apk` and attach it to a GitHub Release. See the [release steps](../README.md#releasing--step-by-step).
